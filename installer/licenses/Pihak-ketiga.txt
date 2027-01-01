@@ -1,0 +1,7 @@
+Ikon simbol: Lucide (https://lucide.dev), lisensi ISC (Lucide-ISC.txt).
+Ikon merek: Simple Icons (https://simpleicons.org), CC0 1.0. Merek dagang tetap milik pemiliknya masing-masing.
+Font: Instrument Sans (https://github.com/Instrument/instrument-sans), SIL Open Font License 1.1 (Instrument-Sans-OFL.txt).
+Pembaca QR di aplikasi Android: ZXing (https://github.com/zxing/zxing), Apache License 2.0 (ZXing-Apache-2.0.txt).
+Cuaca: data dari MET Norway (https://api.met.no), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Suhu dibulatkan dan keterangannya diterjemahkan.
+Daftar kota: GeoNames (https://www.geonames.org), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Diringkas dan sebagian nama disesuaikan.
+Pustaka Python: lisensinya ada di app\packages, folder *.dist-info.

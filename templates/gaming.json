@@ -1,0 +1,18 @@
+{
+  "name": "Gaming",
+  "icon": "gamepad-2",
+  "about": "Launcher game, chat, dan rekam layar",
+  "buttons": [
+    {"label": "Steam", "icon": "brand:steam", "app": ["Steam"], "process": "steam.exe"},
+    {"label": "Epic Games", "icon": "brand:epicgames", "app": ["Epic Games Launcher"], "process": "EpicGamesLauncher.exe"},
+    {"label": "Xbox", "icon": "gamepad", "app": ["Xbox"], "process": "XboxPcApp.exe"},
+    {"label": "EA", "icon": "brand:ea", "app": ["EA"], "process": "EADesktop.exe"},
+    {"label": "Riot", "icon": "brand:riotgames", "app": ["Riot Client"], "process": "RiotClientServices.exe"},
+    {"label": "Battle.net", "icon": "brand:battledotnet", "app": ["Battle.net"], "process": "Battle.net.exe"},
+    {"label": "Discord", "icon": "brand:discord", "app": ["Discord"], "process": "Discord.exe", "action": {"type": "url", "url": "https://discord.com/app"}},
+    {"label": "OBS", "icon": "brand:obsstudio", "app": ["OBS Studio", "OBS Studio (64bit)"], "process": "obs64.exe"},
+    {"label": "Twitch", "icon": "brand:twitch", "action": {"type": "url", "url": "https://www.twitch.tv/"}},
+    {"label": "Mikrofon", "icon": "mic", "action": {"type": "mic"}},
+    {"label": "Bisukan", "icon": "volume-x", "action": {"type": "volume", "cmd": "mute"}}
+  ]
+}

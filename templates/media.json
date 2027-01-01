@@ -1,0 +1,17 @@
+{
+  "name": "Media",
+  "icon": "audio-lines",
+  "about": "Musik, video, dan kendali suara",
+  "buttons": [
+    {"label": "YouTube", "icon": "brand:youtube", "action": {"type": "url", "url": "https://www.youtube.com/"}},
+    {"label": "Spotify", "icon": "brand:spotify", "app": ["Spotify"], "process": "Spotify.exe", "action": {"type": "url", "url": "https://open.spotify.com/"}},
+    {"label": "YT Music", "icon": "brand:youtubemusic", "action": {"type": "url", "url": "https://music.youtube.com/"}},
+    {"label": "Netflix", "icon": "brand:netflix", "action": {"type": "url", "url": "https://www.netflix.com/"}},
+    {"label": "Instagram", "icon": "brand:instagram", "action": {"type": "url", "url": "https://www.instagram.com/"}},
+    {"label": "TikTok", "icon": "brand:tiktok", "action": {"type": "url", "url": "https://www.tiktok.com/"}},
+    {"label": "VLC", "icon": "brand:vlcmediaplayer", "app": ["VLC media player"], "process": "vlc.exe"},
+    {"label": "Suara", "icon": "sliders-vertical", "action": {"type": "mixer"}},
+    {"label": "Ganti Speaker", "icon": "headphones", "action": {"type": "output"}},
+    {"label": "Bisukan", "icon": "volume-x", "action": {"type": "volume", "cmd": "mute"}}
+  ]
+}

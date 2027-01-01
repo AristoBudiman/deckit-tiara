@@ -1,0 +1,17 @@
+{
+  "name": "Alat",
+  "icon": "wrench",
+  "about": "Timer, kirim teks, screenshot, dan catatan",
+  "buttons": [
+    {"label": "Kirim Teks", "icon": "send", "action": {"type": "clip"}},
+    {"label": "Screenshot", "icon": "scan", "action": {"type": "hotkey", "keys": "win+shift+s"}},
+    {"label": "Fokus 25", "icon": "timer", "action": {"type": "timer", "minutes": 25}},
+    {"label": "Istirahat 5", "icon": "coffee", "action": {"type": "timer", "minutes": 5}},
+    {"label": "Trackpad", "icon": "touchpad", "action": {"type": "trackpad"}},
+    {"label": "Catatan", "icon": "notebook-pen", "action": {"type": "app", "path": "%WINDIR%\\notepad.exe"}},
+    {"label": "Kalkulator", "icon": "calculator", "action": {"type": "app", "path": "%WINDIR%\\System32\\calc.exe"}},
+    {"label": "Riwayat Salin", "icon": "clipboard-list", "action": {"type": "hotkey", "keys": "win+v"}},
+    {"label": "Emoji", "icon": "smile", "action": {"type": "hotkey", "keys": "win+period"}},
+    {"label": "Layar Kedua", "icon": "monitor-up", "action": {"type": "hotkey", "keys": "win+p"}}
+  ]
+}

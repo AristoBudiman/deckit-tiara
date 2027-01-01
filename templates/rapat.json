@@ -1,0 +1,16 @@
+{
+  "name": "Rapat Online",
+  "icon": "video",
+  "about": "Zoom, Meet, Teams, dan mikrofon",
+  "buttons": [
+    {"label": "Mikrofon", "icon": "mic", "action": {"type": "mic"}},
+    {"label": "Bisukan Suara", "icon": "volume-x", "action": {"type": "volume", "cmd": "mute"}},
+    {"label": "Zoom", "icon": "brand:zoom", "app": ["Zoom Workplace", "Zoom"], "process": "Zoom.exe", "action": {"type": "url", "url": "https://zoom.us/join"}},
+    {"label": "Google Meet", "icon": "brand:googlemeet", "action": {"type": "url", "url": "https://meet.google.com/"}},
+    {"label": "Teams", "icon": "users", "app": ["Microsoft Teams"], "process": "ms-teams.exe", "action": {"type": "url", "url": "https://teams.microsoft.com/"}},
+    {"label": "Kalender", "icon": "calendar-days", "action": {"type": "url", "url": "https://calendar.google.com/"}},
+    {"label": "Catatan", "icon": "notebook-pen", "action": {"type": "app", "path": "%WINDIR%\\notepad.exe"}},
+    {"label": "Screenshot", "icon": "scan", "action": {"type": "hotkey", "keys": "win+shift+s"}},
+    {"label": "Layar Kedua", "icon": "monitor-up", "action": {"type": "hotkey", "keys": "win+p"}}
+  ]
+}

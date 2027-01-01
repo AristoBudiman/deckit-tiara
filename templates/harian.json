@@ -1,0 +1,22 @@
+{
+  "name": "Harian",
+  "icon": "house",
+  "about": "Browser, email, chat, dan kerja sehari-hari",
+  "buttons": [
+    {"label": "Chrome", "icon": "brand:googlechrome", "app": ["Google Chrome"], "process": "chrome.exe"},
+    {"label": "Edge", "icon": "globe", "app": ["Microsoft Edge"], "process": "msedge.exe"},
+    {"label": "Firefox", "icon": "brand:firefoxbrowser", "app": ["Firefox"], "process": "firefox.exe"},
+    {"label": "WhatsApp", "icon": "brand:whatsapp", "app": ["WhatsApp"], "process": "WhatsApp.Root.exe", "action": {"type": "url", "url": "https://web.whatsapp.com/"}},
+    {"label": "Telegram", "icon": "brand:telegram", "app": ["Telegram Desktop", "Telegram"], "process": "Telegram.exe"},
+    {"label": "Discord", "icon": "brand:discord", "app": ["Discord"], "process": "Discord.exe"},
+    {"label": "Gmail", "icon": "brand:gmail", "action": {"type": "url", "url": "https://mail.google.com/"}},
+    {"label": "Drive", "icon": "brand:googledrive", "action": {"type": "url", "url": "https://drive.google.com/"}},
+    {"label": "Kalender", "icon": "calendar-days", "action": {"type": "url", "url": "https://calendar.google.com/"}},
+    {"label": "Maps", "icon": "map-pin", "action": {"type": "url", "url": "https://www.google.com/maps"}},
+    {"label": "Terjemahan", "icon": "languages", "action": {"type": "url", "url": "https://translate.google.com/"}},
+    {"label": "Word", "icon": "file-text", "app": ["Word"], "process": "WINWORD.EXE", "action": {"type": "url", "url": "https://word.cloud.microsoft/"}},
+    {"label": "Excel", "icon": "sheet", "app": ["Excel"], "process": "EXCEL.EXE", "action": {"type": "url", "url": "https://excel.cloud.microsoft/"}},
+    {"label": "PowerPoint", "icon": "presentation", "app": ["PowerPoint"], "process": "POWERPNT.EXE", "action": {"type": "url", "url": "https://powerpoint.cloud.microsoft/"}},
+    {"label": "File", "icon": "folder", "action": {"type": "app", "path": "%WINDIR%\\explorer.exe"}}
+  ]
+}

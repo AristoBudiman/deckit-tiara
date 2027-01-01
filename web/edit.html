@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atur DecKit</title>
+<link rel="icon" href="/icons/deckit-d-192.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/edit.css">
+</head>
+<body class="edit">
+<div id="app" hidden>
+  <aside id="tabs">
+    <a class="word" href="/pair" title="Sambungkan HP"><svg class="logo once" viewBox="0 0 80 80" aria-hidden="true"><path style="--r:-74" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><path style="--r:74" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><path style="--r:-37" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><path style="--r:37" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><path style="--r:0" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><circle cx="24.5" cy="40" r="7.5"/></svg>DecKit</a>
+    <button id="preset" title="Ganti preset"><i class="i"></i><span></span><i class="i" data-icon="chevrons-up-down"></i></button>
+    <nav id="tablist" aria-label="Tab"></nav>
+    <button id="add-tab" class="line"><i class="i" data-icon="plus"></i><span>Tambah tab</span></button>
+    <a id="link-phone" class="line" href="/pair"><i class="i" data-icon="smartphone"></i><span>Sambungkan HP</span></a>
+    <a id="support" target="_blank" rel="noreferrer" title="Traktir pembuat DecKit" hidden><i class="i" data-icon="coffee"></i><span>Dukung DecKit</span></a>
+    <button id="version" title="Tentang DecKit"></button>
+  </aside>
+  <main id="board">
+    <header>
+      <button id="up" class="ghost" aria-label="Kembali ke tab" hidden><i class="i" data-icon="chevron-left"></i></button>
+      <button id="where" title="Ubah nama dan ikon"><h1></h1><i class="i" data-icon="pencil"></i></button>
+      <p id="status" role="status"></p>
+      <button id="undo" class="ghost" aria-label="Urungkan" title="Urungkan"><i class="i" data-icon="undo-2"></i></button>
+      <button id="redo" class="ghost" aria-label="Ulangi" title="Ulangi"><i class="i" data-icon="redo-2"></i></button>
+      <button id="open-guard" class="ghost" aria-label="Game yang dilindungi" title="Game yang dilindungi"><i class="i" data-icon="shield-check"></i></button>
+    </header>
+    <div id="phone"><div id="keys"></div></div>
+  </main>
+  <section id="panel" aria-label="Isi dan pengaturan"></section>
+</div>
+<section id="stop" hidden><svg class="logo" viewBox="0 0 80 80" aria-hidden="true"><path style="--r:-74" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><path style="--r:74" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><path style="--r:-37" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><path style="--r:37" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><path style="--r:0" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><circle cx="24.5" cy="40" r="7.5"/></svg><h1></h1><p></p></section>
+<dialog id="picker"><header><h2></h2><button class="ghost" data-close aria-label="Tutup"><i class="i" data-icon="x"></i></button></header>
+  <input id="find" type="search" autocomplete="off" spellcheck="false"><div id="extra"></div><div id="results"></div></dialog>
+<div id="toasts" role="status" aria-live="polite"></div>
+<input id="file" type="file" hidden>
+<script src="/edit.js" type="module"></script>
+</body></html>

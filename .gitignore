@@ -1,0 +1,28 @@
+# Pribadi: susunan, token, kunci tanda tangan, log
+data/
+.env
+.env.*
+*.jks
+*.keystore
+*.pem
+*.log
+
+# Catatan kerja dan alat bantu
+catatan-kerja/
+.claude/
+.agents/
+.agent/
+.gemini/
+.cursor/
+.codex/
+.antigravity/
+.vscode/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+
+# Hasil bangun
+.venv/
+dist/
+__pycache__/
+.pytest_cache/

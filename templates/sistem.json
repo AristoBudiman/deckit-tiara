@@ -1,0 +1,18 @@
+{
+  "name": "Sistem",
+  "icon": "monitor-cog",
+  "about": "Kunci, tidur, matikan, dan pengaturan Windows",
+  "buttons": [
+    {"label": "Kunci", "icon": "lock", "action": {"type": "system", "cmd": "lock"}},
+    {"label": "Matikan Layar", "icon": "monitor-off", "action": {"type": "system", "cmd": "monitor_off"}},
+    {"label": "Tidur", "icon": "moon", "action": {"type": "system", "cmd": "sleep"}},
+    {"label": "Mulai Ulang", "icon": "rotate-ccw", "action": {"type": "system", "cmd": "restart"}},
+    {"label": "Matikan", "icon": "power", "action": {"type": "system", "cmd": "shutdown"}},
+    {"label": "Mikrofon", "icon": "mic", "action": {"type": "mic"}},
+    {"label": "Bluetooth", "icon": "bluetooth", "action": {"type": "bluetooth"}},
+    {"label": "Desktop", "icon": "app-window", "action": {"type": "hotkey", "keys": "win+d"}},
+    {"label": "Semua Jendela", "icon": "layers", "action": {"type": "hotkey", "keys": "win+tab"}},
+    {"label": "Task Manager", "icon": "activity", "action": {"type": "app", "path": "%WINDIR%\\System32\\Taskmgr.exe"}},
+    {"label": "Pengaturan", "icon": "settings", "action": {"type": "url", "url": "ms-settings:"}}
+  ]
+}

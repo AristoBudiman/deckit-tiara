@@ -1,0 +1,17 @@
+{
+  "name": "Coding",
+  "icon": "code-xml",
+  "about": "Editor, terminal, dan dokumentasi",
+  "buttons": [
+    {"label": "VS Code", "icon": "code-xml", "app": ["Visual Studio Code"], "process": "Code.exe", "action": {"type": "url", "url": "https://vscode.dev/"}},
+    {"label": "Terminal", "icon": "square-terminal", "app": ["Terminal", "Windows PowerShell"], "process": "WindowsTerminal.exe"},
+    {"label": "GitHub", "icon": "brand:github", "action": {"type": "url", "url": "https://github.com/"}},
+    {"label": "Docker", "icon": "brand:docker", "app": ["Docker Desktop"], "process": "Docker Desktop.exe"},
+    {"label": "DBeaver", "icon": "brand:dbeaver", "app": ["DBeaver"], "process": "dbeaver.exe"},
+    {"label": "Localhost", "icon": "globe", "action": {"type": "url", "url": "http://localhost:3000/"}},
+    {"label": "Stack Overflow", "icon": "layers", "action": {"type": "url", "url": "https://stackoverflow.com/"}},
+    {"label": "MDN", "icon": "book-open-text", "action": {"type": "url", "url": "https://developer.mozilla.org/"}},
+    {"label": "Claude", "icon": "brand:claude", "app": ["Claude"], "process": "claude.exe", "action": {"type": "url", "url": "https://claude.ai/"}},
+    {"label": "Figma", "icon": "brand:figma", "app": ["Figma"], "process": "Figma.exe", "action": {"type": "url", "url": "https://www.figma.com/"}}
+  ]
+}

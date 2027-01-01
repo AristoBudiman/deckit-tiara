@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#eff3f2">
+<title>DecKit</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/deckit-d-192.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-link="off">
+<div id="water" aria-hidden="true"></div>
+
+<main id="deck">
+  <div id="side">
+    <svg class="logo once" viewBox="0 0 80 80" aria-hidden="true"><path style="--r:-74" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><path style="--r:74" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><path style="--r:-37" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><path style="--r:37" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><path style="--r:0" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><circle cx="24.5" cy="40" r="7.5"/></svg>
+    <button id="preset" aria-haspopup="dialog" hidden><i class="i"></i><span></span><i class="i" data-icon="chevrons-up-down"></i></button>
+    <nav id="rail" aria-label="Halaman"></nav>
+  </div>
+  <section id="stage">
+    <header id="bar">
+      <button id="back" class="ghost" aria-label="Kembali" hidden><i class="i" data-icon="chevron-left"></i></button>
+      <h1 id="page-name"></h1>
+      <span id="guard" class="chip" hidden><i class="i" data-icon="shield-check"></i>Mode game</span>
+      <span id="link" class="chip">Menunggu laptop</span>
+      <div id="stats">
+        <span title="CPU"><i class="i" data-icon="cpu"></i><b id="cpu">–</b></span>
+        <span title="RAM"><i class="i" data-icon="memory-stick"></i><b id="ram">–</b></span>
+        <span id="bat-box" title="Baterai laptop"><i class="i" id="bat-icon" data-icon="battery"></i><b id="bat">–</b></span>
+      </div>
+      <time id="clock"></time>
+      <button id="timer" class="chip" hidden><i class="i" data-icon="timer"></i><b></b></button>
+      <button id="bar-sound" class="ghost" aria-label="Volume" hidden><i class="i" data-icon="volume-2"></i></button>
+      <button id="open-clip" class="ghost" aria-label="Kirim teks"><i class="i" data-icon="send"></i></button>
+      <button id="open-pad" class="ghost" aria-label="Trackpad" aria-pressed="false"><i class="i" data-icon="touchpad"></i></button>
+      <button id="open-settings" class="ghost" aria-label="Pengaturan"><i class="i" data-icon="settings"></i></button>
+    </header>
+    <div id="grid"></div>
+    <div id="pad" hidden>
+      <div id="surface"><p><b id="pad-title">Trackpad</b><span id="pad-text"></span></p><i id="bead"></i></div>
+      <div id="clicks"><button data-click="left">Klik kiri</button><button data-click="right">Klik kanan</button><button id="close-pad" aria-label="Tutup trackpad"><i class="i" data-icon="x"></i></button></div>
+    </div>
+  </section>
+  <aside id="console" aria-label="Media dan volume">
+    <div id="cover"><img id="art" alt="" hidden><div id="art-empty"><svg class="logo" viewBox="0 0 80 80" aria-hidden="true"><path style="--r:-74" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><path style="--r:74" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><path style="--r:-37" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><path style="--r:37" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><path style="--r:0" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><circle cx="24.5" cy="40" r="7.5"/></svg></div></div>
+    <div id="track"><div id="title"><span>Belum ada media</span></div><div id="artist"></div><div id="progress"><i></i></div></div>
+    <div id="transport">
+      <button data-media="prev" aria-label="Sebelumnya"><i class="i" data-icon="skip-back"></i></button>
+      <button data-media="back" class="seek" aria-label="Mundur beberapa detik" disabled><i class="i" data-icon="rotate-ccw"></i><b>10</b></button>
+      <button data-media="playpause" id="play" aria-label="Putar atau jeda"><i class="i" data-icon="play"></i></button>
+      <button data-media="forward" class="seek" aria-label="Maju beberapa detik" disabled><b>10</b><i class="i" data-icon="rotate-cw"></i></button>
+      <button data-media="next" aria-label="Berikutnya"><i class="i" data-icon="skip-forward"></i></button>
+    </div>
+    <div id="volume">
+      <button id="mute" class="ghost" aria-label="Bisukan"><i class="i" data-icon="volume-2"></i></button>
+      <div id="fader" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><canvas></canvas></div>
+      <button id="open-sound" class="ghost" aria-label="Suara tiap aplikasi dan speaker"><output id="vol">–</output><i class="i" data-icon="sliders-vertical"></i></button>
+    </div>
+  </aside>
+</main>
+
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<dialog id="confirm">
+  <div class="cap"><i class="i" id="confirm-icon"></i></div>
+  <h2 id="confirm-title"></h2>
+  <p id="confirm-text"></p>
+  <button id="hold"><span>Tahan untuk lanjut</span></button>
+  <button class="ghost wide" data-close>Batal</button>
+</dialog>
+
+<dialog id="sound" class="sheet">
+  <h2 tabindex="-1" autofocus>Suara</h2>
+  <div id="outputs"></div>
+  <div id="mixer"></div>
+</dialog>
+
+<dialog id="clip" class="sheet">
+  <h2 tabindex="-1" autofocus>Kirim teks</h2>
+  <textarea id="clip-text" rows="4" placeholder="Tempel atau ketik di sini" aria-label="Teks"></textarea>
+  <div class="two"><button id="clip-send" class="solid"><i class="i" data-icon="monitor"></i>Kirim ke laptop</button>
+  <button id="clip-get" class="solid soft"><i class="i" data-icon="smartphone"></i>Ambil dari laptop</button></div>
+  <div class="two" id="clip-got" hidden><button id="clip-copy" class="solid"><i class="i" data-icon="copy"></i>Salin</button>
+  <a id="clip-open" class="solid soft" target="_blank" rel="noreferrer"><i class="i" data-icon="globe"></i>Buka</a></div>
+</dialog>
+
+<dialog id="time">
+  <div id="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle id="arc" cx="60" cy="60" r="54" pathLength="1"/></svg><b></b></div>
+  <h2></h2>
+  <div class="three"><button class="solid soft" data-timer="stop"><i class="i" data-icon="x"></i>Berhenti</button><button class="solid" id="time-toggle"><i class="i" data-icon="pause"></i><span></span></button><button class="solid soft" data-timer="add"><i class="i" data-icon="plus"></i>5 menit</button></div>
+</dialog>
+
+<dialog id="settings" class="sheet">
+  <h2 tabindex="-1" autofocus>Pengaturan</h2>
+  <button id="open-editor" class="wide solid"><i class="i" data-icon="layout-grid"></i>Atur tombol di laptop</button>
+  <label class="row"><span>Tema</span>
+    <select data-pref="theme"><option value="auto">Ikut HP</option><option value="light">Terang</option><option value="dark">Gelap</option></select></label>
+  <label class="row"><span>Kotak media</span>
+    <select data-pref="media"><option value="on">Tampilkan</option><option value="auto">Saat ada media</option><option value="off">Sembunyikan</option></select></label>
+  <label class="row"><span>Kecepatan trackpad</span>
+    <select data-pref="speed"><option value="1">Pelan</option><option value="1.6">Sedang</option><option value="2.6">Cepat</option></select></label>
+  <label class="row"><span>Getar saat ditekan</span><input type="checkbox" class="switch" data-pref="haptic"></label>
+  <label class="row"><span>Animasi penuh</span><input type="checkbox" class="switch" data-pref="effects"></label>
+  <label class="row"><span>Layar tetap menyala<small id="wake-note"></small></span><input type="checkbox" class="switch" data-pref="wake"></label>
+  <label class="row"><span>Redupkan saat diam</span>
+    <select data-pref="dim"><option value="1">1 menit</option><option value="3">3 menit</option><option value="10">10 menit</option><option value="0">Jangan</option></select></label>
+  <label class="row"><span>Tab ikut aplikasi di laptop</span><input type="checkbox" class="switch" data-pref="follow"></label>
+  <div id="about" class="row"><span>Versi<small></small><small>DecKit oleh Tiara</small><small>Cuaca dari MET Norway, daftar kota dari GeoNames</small></span><button id="update" class="solid" hidden>Perbarui</button></div>
+  <button id="rescan" class="wide solid soft" hidden><i class="i" data-icon="scan-qr-code"></i>Sambungkan laptop lain</button>
+  <button id="get-app" class="wide solid soft" hidden><i class="i" data-icon="smartphone"></i>Pakai aplikasi DecKit</button>
+  <button id="fullscreen" class="wide solid soft"><i class="i" data-icon="maximize"></i>Layar penuh</button>
+</dialog>
+
+<dialog id="presets" class="sheet"><h2>Preset</h2><div></div></dialog>
+<dialog id="offer" class="sheet">
+  <svg class="logo" viewBox="0 0 80 80" aria-hidden="true"><path style="--r:-74" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><path style="--r:74" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><path style="--r:-37" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><path style="--r:37" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><path style="--r:0" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><circle cx="24.5" cy="40" r="7.5"/></svg>
+  <h2 tabindex="-1" autofocus></h2>
+  <button class="wide solid" hidden></button>
+  <a id="offer-get" class="wide solid" download="DecKit.apk" hidden><i class="i" data-icon="download"></i>Pasang atau perbarui</a>
+  <a id="offer-open" class="wide solid soft" hidden><i class="i" data-icon="smartphone"></i>Buka aplikasi</a>
+  <button class="wide solid soft" data-close></button>
+</dialog>
+
+<section id="gate" hidden>
+  <svg class="logo fold" viewBox="0 0 80 80" aria-hidden="true"><path style="--r:-74" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><path style="--r:74" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><path style="--r:-37" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><path style="--r:37" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><path style="--r:0" d="M38.5 39 60.5 33Q62.5 40 60.5 47L38.5 41Z"/><circle cx="24.5" cy="40" r="7.5"/></svg>
+  <h1>Sambungkan HP ini</h1>
+  <p id="how">Di laptop, klik ikon DecKit di pojok kanan bawah taskbar. Setelah QR muncul, pindai dengan kamera HP.</p>
+  <button id="join" class="solid" hidden><i class="i" data-icon="scan-qr-code"></i><span>Pindai QR</span></button>
+</section>
+
+<button id="dim" hidden aria-label="Bangunkan layar"><span><b></b><small></small></span></button>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

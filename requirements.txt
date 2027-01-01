@@ -1,0 +1,15 @@
+fastapi>=0.115,<1
+uvicorn>=0.32,<1
+websockets>=13
+psutil>=6
+pycaw==20251023
+comtypes>=1.4
+segno>=1.6
+Pillow>=11
+pystray>=0.19
+winrt-runtime==3.2.1
+winrt-Windows.Foundation==3.2.1
+winrt-Windows.Foundation.Collections==3.2.1
+winrt-Windows.Media.Control==3.2.1
+winrt-Windows.Storage.Streams==3.2.1
+winrt-Windows.Devices.Radios==3.2.1

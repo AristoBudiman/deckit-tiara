@@ -1,0 +1,20 @@
+{
+  "name": "Kuliah",
+  "icon": "graduation-cap",
+  "about": "Kelas, tugas, dan referensi",
+  "buttons": [
+    {"label": "Classroom", "icon": "brand:googleclassroom", "action": {"type": "url", "url": "https://classroom.google.com/"}},
+    {"label": "Google Docs", "icon": "brand:googledocs", "action": {"type": "url", "url": "https://docs.google.com/document/"}},
+    {"label": "Drive", "icon": "brand:googledrive", "action": {"type": "url", "url": "https://drive.google.com/"}},
+    {"label": "Canva", "icon": "brand:canva", "action": {"type": "url", "url": "https://www.canva.com/"}},
+    {"label": "Colab", "icon": "brand:googlecolab", "action": {"type": "url", "url": "https://colab.research.google.com/"}},
+    {"label": "Scholar", "icon": "book-open-text", "action": {"type": "url", "url": "https://scholar.google.com/"}},
+    {"label": "Zotero", "icon": "brand:zotero", "app": ["Zotero"], "process": "zotero.exe"},
+    {"label": "Notion", "icon": "brand:notion", "app": ["Notion"], "process": "Notion.exe", "action": {"type": "url", "url": "https://www.notion.so/"}},
+    {"label": "Claude", "icon": "brand:claude", "app": ["Claude"], "process": "claude.exe", "action": {"type": "url", "url": "https://claude.ai/"}},
+    {"label": "Gemini", "icon": "brand:googlegemini", "action": {"type": "url", "url": "https://gemini.google.com/app"}},
+    {"label": "Word", "icon": "file-text", "app": ["Word"], "process": "WINWORD.EXE"},
+    {"label": "PowerPoint", "icon": "presentation", "app": ["PowerPoint"], "process": "POWERPNT.EXE"},
+    {"label": "Screenshot", "icon": "scan", "action": {"type": "hotkey", "keys": "win+shift+s"}}
+  ]
+}
