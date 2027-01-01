@@ -1,5 +1,12 @@
 # Riwayat versi
 
+## 1.6.0
+
+Dua fitur baru untuk DecKit Pro. Lisensi yang sudah terpasang langsung membukanya. Yang gratis tidak berkurang.
+
+- **Susunan jendela:** satu tombol membuka beberapa aplikasi atau situs, masing-masing langsung di tempatnya. Ambil letaknya dari layar sekarang, atau susun sendiri. Aplikasi yang sudah terbuka dipindahkan, bukan dibuka dua kali.
+- **Aturan otomatis:** "Saat baterai turun ke 20%, beri tahu di HP." Pemicunya jam, baterai, pengisi daya, atau program yang dibuka dan ditutup. Tidur, mulai ulang, dan matikan tetap hanya bisa lewat tombol.
+
 ## 1.5.0
 
 - Cuaca sekarang dari MET Norway. Tombol cuaca yang sudah ada tetap jalan tanpa diatur ulang.

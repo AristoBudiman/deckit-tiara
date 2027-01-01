@@ -68,12 +68,39 @@ Editor hanya bisa dibuka di laptop yang menjalankan DecKit.
 
 ## DecKit Pro
 
-Semua yang sudah ada di DecKit tetap gratis. Pro menambah empat tema, warna untuk tiap tab, dan tombol info laptop: prosesor, memori, baterai, dan jaringan.
+Semua yang sudah ada di DecKit tetap gratis. Pro menambah susunan jendela, aturan otomatis, empat tema, warna untuk tiap tab, dan tombol info laptop: prosesor, memori, baterai, dan jaringan.
 
 1. Di editor, klik nomor versi di kiri bawah, lalu **Kenali DecKit Pro**.
 2. Klik **Pilih berkas lisensi**, atau tempel kodenya lalu klik **Aktifkan**. Langsung aktif, tanpa internet dan tanpa memulai ulang.
 
 Lisensi hanya bisa dipasang dari laptop, dan tetap ada setelah DecKit diperbarui. Satu lisensi berlaku untuk semua versi 1. Di laptop baru, pasang lagi berkas yang sama.
+
+### Susunan jendela
+
+Satu tombol membuka beberapa aplikasi atau situs, masing-masing langsung di tempatnya.
+
+1. Tata jendelamu seperti biasa.
+2. Di editor, buka kelompok **Alat**, klik **Susunan jendela**, lalu **Ambil dari layar sekarang**.
+3. Pilih yang ikut disimpan. Letaknya masih bisa diubah, dan aplikasi atau situs lain bisa ditambahkan.
+
+- Aplikasi yang sudah terbuka dipindahkan. Yang belum terbuka dijalankan dan ditunggu paling lama 20 detik. Kalau ada yang gagal, HP menyebut namanya dan yang lain tetap ditata.
+- Situs dibuka di jendela baru. Selama DecKit belum ditutup, menekan tombolnya lagi memindahkan jendela yang sama.
+- Kalau layar kedua dilepas, jendelanya pindah ke layar utama.
+- Program yang berjalan sebagai administrator tidak bisa dipindah.
+- Yang disimpan hanya nama program, cara membukanya, dan letaknya. Judul jendela tidak disimpan.
+
+### Aturan otomatis
+
+Klik **Aturan** di kiri bawah editor. Ada tiga contoh yang tinggal dinyalakan, atau buat sendiri: pilih kapan, lalu pilih yang dilakukan.
+
+- **Jam tertentu** tidak dikejar. Kalau laptop sedang tidur saat jadwalnya, aturannya menunggu jadwal berikutnya.
+- **Baterai menipis** berjalan sekali saat turun melewati batasnya, dan hanya saat tidak sedang diisi.
+- **Program ditutup** berarti programnya benar-benar berhenti, bukan hanya jendelanya.
+- **Beri tahu di HP** hanya sampai kalau DecKit sedang terbuka di layar HP.
+- Program yang dibuka oleh sebuah aturan tidak memicu aturan lain, jadi aturan tidak bisa berputar terus.
+- Tidur, mulai ulang, dan matikan tidak bisa dijadikan aturan.
+
+Di bawah tiap aturan terlihat kapan terakhir berjalan. Saklar **Jalankan aturan** di atas menghentikan semuanya.
 
 ## Keamanan dan game
 
@@ -81,6 +108,7 @@ Lisensi hanya bisa dipasang dari laptop, dan tetap ada setelah DecKit diperbarui
 - Editor menolak permintaan dari luar laptop, jadi perintah baru tidak bisa ditanam lewat jaringan.
 - `data/token.txt` adalah kunci akses. Hapus file itu dan mulai ulang server untuk memutus semua HP lama.
 - Game HoYoverse selalu dilindungi. Tambahkan game lain lewat ikon perisai di editor.
+- Susunan jendela, dan aturan yang membuka sesuatu atau menekan shortcut, tidak berjalan selama game yang dilindungi berjalan.
 - Volume dan media tidak memakai simulasi tombol. Server menolak berjalan sebagai admin.
 - Ini memperkecil risiko anti-cheat, bukan menjaminnya nol. Tombol Start Game tetap diklik sendiri.
 

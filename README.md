@@ -67,11 +67,15 @@ Butuh Windows 11 dan Android 10 atau lebih baru. HP bisa memasang aplikasinya at
 <!-- pro:bagian -->
 ## DecKit Pro
 
-Semua yang kamu baca di atas gratis, dan akan tetap gratis. DecKit Pro menambah tiga hal:
+Semua yang kamu baca di atas gratis, dan akan tetap gratis. DecKit Pro menambah lima hal:
 
+- **Susunan jendela.** Satu tombol membuka beberapa aplikasi atau situs, masing-masing langsung di tempatnya. Tata sekali seperti biasa, lalu DecKit mengingat letaknya.
+- **Aturan otomatis.** Saat baterai turun ke 20%, beri tahu di HP. Saat jam delapan, buka semua yang kamu butuhkan. Kamu yang menentukan.
 - **Empat tema baru.** Cetak, Kebun, Kaset, dan Tinta. Bentuk tombol, huruf, dan rasa menekannya ikut berubah.
 - **Warna sendiri untuk tiap tab,** jadi kamu tahu sedang di tab mana dari jauh.
 - **Info laptop yang hidup di tombolnya:** prosesor, memori, baterai, dan jaringan, lengkap dengan grafik kecil.
+
+![Susunan jendela dan aturan otomatis di editor DecKit](docs/susunan.jpg)
 
 ![Empat tema DecKit Pro, dengan info laptop di tombolnya](docs/pro.jpg)
 

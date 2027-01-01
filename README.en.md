@@ -67,11 +67,15 @@ Needs Windows 11 and Android 10 or newer. The phone can install the app or simpl
 <!-- pro:bagian -->
 ## DecKit Pro
 
-Everything you read above is free, and stays free. DecKit Pro adds three things:
+Everything you read above is free, and stays free. DecKit Pro adds five things:
 
+- **Window layouts.** One button opens several apps or sites, each one straight into its place. Arrange them once the way you always do, and DecKit remembers where they go.
+- **Automatic rules.** When the battery drops to 20%, tell me on the phone. At eight o'clock, open everything I need. You decide.
 - **Four new themes.** Cetak, Kebun, Kaset, and Tinta. The button shapes, the lettering, and the feel of a press all change with them.
 - **A colour for each tab,** so you can tell from across the room which one is open.
 - **Live laptop info on the buttons:** processor, memory, battery, and network, each with a small graph.
+
+![Window layouts and automatic rules in the DecKit editor](docs/susunan.jpg)
 
 ![Four DecKit Pro themes, with laptop info on the buttons](docs/pro.jpg)
 

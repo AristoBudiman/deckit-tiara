@@ -80,6 +80,7 @@ mulai ulang.
 | `date` | `date`: `2027-01-10` |
 | `obs` | `cmd`: `record`, `stream`, `replay`, `scene`. Untuk `scene` tambahkan `scene`. Nyalakan dulu di OBS: Tools, WebSocket Server Settings. |
 | `stat` | `cmd`: `cpu`, `ram`, `battery`, `net`. Angkanya tampil bila DecKit Pro aktif. |
+| `layout` | `windows`: daftar `{"action", "process", "name", "screen", "box", "max"}`. `action` berjenis `app` atau `url`, `box` berisi `[x, y, lebar, tinggi]` dalam bagian area kerja layar (0 sampai 1), `screen` 0 berarti layar utama. Berjalan bila DecKit Pro aktif, dan diblokir seperti `hotkey`. |
 | `folder` | `buttons`: daftar tombol di dalamnya. Folder tidak bisa berisi folder lagi. |
 | `hotkey` | `keys`: misalnya `ctrl+shift+m`. Diblokir selama game di `game_guard` berjalan. |
 | `volume` | `cmd`: `up`, `down`, `mute` |
@@ -97,4 +98,7 @@ mulai ulang.
 - `presets`: daftar `{"name", "icon"}`. `preset` (di tab): nomor preset mulai dari 1. Tab tanpa `preset` masuk ke yang
   pertama, jadi susunan lama tetap berlaku. HP mengingat sendiri preset yang dibuka.
 - `apps` (di tab): daftar program yang membuat tab ini muncul sendiri.
+- `rules`: aturan otomatis, `{"id", "on", "when", "do"}`. `when`: `{"type": "time", "at": "08:00", "days": [0, 1]}` (0 = Senin), `{"type": "battery", "below": 20}`,
+  `{"type": "power", "plugged": true}`, atau `{"type": "program", "process": "x.exe", "open": true}`. `do`: aksi biasa, atau `{"type": "notify", "text": "..."}`. `rules_paused`
+  menghentikan semuanya. Berjalan bila DecKit Pro aktif.
 - `confirm`: `true` untuk meminta konfirmasi. Tidur, mulai ulang, dan matikan selalu memintanya.
