@@ -35,7 +35,7 @@ body.edit{user-select:none}
 .plus .tile{background:none;border:2px dashed var(--s);color:var(--s)}
 .plus:hover .tile{border-color:var(--a);color:var(--a)}
 
-#link-phone{margin-top:auto;text-decoration:none}
+#rules{margin:auto 0 -10px}#rules[hidden]{display:none}#rules[hidden]+#link-phone{margin-top:auto}#link-phone{text-decoration:none}
 #support{display:flex;align-items:center;justify-content:center;gap:8px;flex:none;min-height:38px;border-radius:12px;color:var(--s);font-size:13px;font-weight:600;text-decoration:none}#support:hover{background:var(--c);color:var(--a)}#support .i{font-size:15px;color:var(--a)}#results .give{justify-self:start;min-height:54px;padding:0 26px;border-radius:18px;font-size:16px}
 #version{text-align:center;color:var(--s);font-size:12px;padding:6px;border-radius:10px}#version:hover{color:var(--a)}#results .about{display:grid;gap:10px;padding:0 4px;line-height:1.5}#results .about p{margin:0}a.line{text-decoration:none}
 .line.main{background:var(--a);color:var(--on)}

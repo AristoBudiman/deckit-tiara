@@ -23,7 +23,7 @@ function stop(title, text) { $("#app").hidden = true; $("#stop").hidden = false;
 const cmd = (type, c) => ({ type, cmd: c }), key = (keys) => ({ type: "hotkey", keys });
 // [kelompok, nama, ikon, aksi, langkah pertama yang perlu dipilih]
 const FUNCTIONS = [
-  ["alat", "Folder", "folder", { type: "folder", buttons: [] }], ["alat", "File atau program", "file-symlink", { type: "app" }, "file"], ["alat", "Beberapa aksi", "rocket", { type: "multi", steps: [] }, "step"], ["alat", "Shortcut keyboard", "keyboard", key("ctrl+c")],
+  ["alat", "Folder", "folder", { type: "folder", buttons: [] }], ["alat", "File atau program", "file-symlink", { type: "app" }, "file"], ["alat", "Beberapa aksi", "rocket", { type: "multi", steps: [] }, "step"], ["alat", "Susunan jendela", "layout-panel-left", { type: "layout", windows: [] }, "layout"], ["alat", "Shortcut keyboard", "keyboard", key("ctrl+c")],
   ["alat", "Timer", "timer", { type: "timer", minutes: 25 }], ["alat", "Cuaca", "cloud-sun", { type: "weather" }, "city"], ["alat", "Hitung hari", "calendar-days", { type: "date" }, "date"], ["alat", "Kirim teks", "send", { type: "clip" }], ["alat", "Trackpad", "touchpad", { type: "trackpad" }],
   ["alat", "Screenshot", "scan", key("win+shift+s")], ["alat", "Rekam layar", "video", key("win+alt+r")], ["alat", "Salin", "copy", key("ctrl+c")], ["alat", "Tempel", "clipboard-paste", key("ctrl+v")], ["alat", "Urungkan", "undo-2", key("ctrl+z")], ["alat", "Tutup jendela", "x", key("alt+f4")], ["alat", "Emoji", "smile", key("win+period")],
   ["suara", "Putar / Jeda", "play", cmd("media", "playpause")], ["suara", "Sebelumnya", "skip-back", cmd("media", "prev")], ["suara", "Berikutnya", "skip-forward", cmd("media", "next")], ["suara", "Mundur video", "rotate-ccw", cmd("media", "back")], ["suara", "Maju video", "rotate-cw", cmd("media", "forward")],
@@ -35,11 +35,13 @@ const FUNCTIONS = [
 ];
 const FUNCS = FUNCTIONS.map(([group, label, icon, action, first]) => ({ group, label, icon, action, first }));
 const GROUPS = [["app", "Aplikasi", "app-window"], ["situs", "Situs", "globe"], ["suara", "Suara", "music"], ["alat", "Alat", "sparkles"], ["laptop", "Laptop", "monitor"], ["obs", "OBS", "clapperboard"]];
-const TYPE = { app: "app-window", url: "globe", hotkey: "keyboard", volume: "volume-2", mic: "mic", media: "play", system: "monitor-cog", multi: "rocket", bluetooth: "bluetooth", trackpad: "touchpad", folder: "folder", task: "app-window", mixer: "sliders-vertical", output: "headphones", clip: "send", timer: "timer", weather: "cloud-sun", date: "calendar-days", obs: "clapperboard" };
+const TYPE = { app: "app-window", url: "globe", hotkey: "keyboard", volume: "volume-2", mic: "mic", media: "play", system: "monitor-cog", multi: "rocket", bluetooth: "bluetooth", trackpad: "touchpad", folder: "folder", task: "app-window", mixer: "sliders-vertical", output: "headphones", clip: "send", timer: "timer", weather: "cloud-sun", date: "calendar-days", obs: "clapperboard", stat: "activity", layout: "layout-panel-left", notify: "bell-ring" };
 const NAMES = { mic: "Nyala-matikan mikrofon", bluetooth: "Nyala-matikan Bluetooth", trackpad: "Buka trackpad di HP", folder: "Buka folder", mixer: "Atur volume tiap aplikasi", clip: "Kirim teks HP dan laptop" };
 const CMDS = { volume: { up: "Naikkan volume", down: "Turunkan volume", mute: "Bisukan suara" }, media: { playpause: "Putar atau jeda", next: "Berikutnya", prev: "Sebelumnya", back: "Mundur beberapa detik", forward: "Maju beberapa detik" }, system: { lock: "Kunci laptop", monitor_off: "Matikan layar", sleep: "Tidur", restart: "Mulai ulang", shutdown: "Matikan laptop" }, obs: { record: "Mulai atau hentikan rekaman", stream: "Mulai atau hentikan siaran", replay: "Simpan replay", scene: "Ganti scene" } };
 const LIVE = ["weather", "date", "stat"], PANELS = ["trackpad", "mixer", "clip"];
-const BANNED = { button: [], child: ["folder"], hold: ["folder", ...LIVE], step: ["folder", "multi", ...PANELS, ...LIVE] };
+const BANNED = { button: [], child: ["folder"], hold: ["folder", ...LIVE], step: ["folder", "multi", ...PANELS, ...LIVE], rule: ["folder", ...PANELS, ...LIVE] };
+const OFF = ["sleep", "restart", "shutdown"]; // tidak pernah boleh dijalankan aturan otomatis
+const isPro = (x) => ["pro", "layout"].includes(x.first);
 const MODS = ["ctrl", "shift", "alt", "win"];
 const CODES = { Enter: "enter", NumpadEnter: "enter", Escape: "esc", Tab: "tab", Space: "space", Backspace: "backspace", Delete: "delete", Insert: "insert", Home: "home", End: "end", PageUp: "pageup", PageDown: "pagedown", ArrowLeft: "left", ArrowUp: "up", ArrowRight: "right", ArrowDown: "down", PrintScreen: "printscreen", Equal: "plus", Minus: "minus", Comma: "comma", Period: "period", Slash: "slash", Semicolon: "semicolon", Backquote: "backtick" };
 const SIGNS = { left: "←", up: "↑", right: "→", down: "↓", plus: "+", minus: "-", comma: ",", period: ".", slash: "/", semicolon: ";", backtick: "`", printscreen: "Print Screen", pageup: "Page Up", pagedown: "Page Down", space: "Spasi" };
@@ -48,7 +50,7 @@ const SITES = [["YouTube", "youtube", "www.youtube.com"], ["YT Music", "youtubem
 const KATA = { rumah: "house", musik: "music", kamera: "camera", buku: "book", surat: "mail", pesan: "message", kunci: "lock", jam: "clock", kalender: "calendar", gambar: "image", foto: "image", video: "video", uang: "banknote", belanja: "shopping", lampu: "lamp", api: "flame", bintang: "star", hati: "heart", orang: "user", kerja: "briefcase", sekolah: "school", kuliah: "graduation", catatan: "notebook", unduh: "download", awan: "cloud", matahari: "sun", bulan: "moon", makan: "utensils", kopi: "coffee", mobil: "car", peta: "map", suara: "volume", tulis: "pen", hapus: "trash", cari: "search", waktu: "timer", robot: "bot", kode: "code", folder: "folder" };
 
 /* ---------- keadaan ---------- */
-let info = null, doc = null, version = "", apps = null;
+let info = null, doc = null, version = "", apps = null, extraPro = null; // extraPro: layar susunan dan aturan dari modul Pro
 let page = 0, folder = null, chosen = null, about = false; // folder dan chosen: nomor urut, atau null. about: panel nama tab
 const past = [], future = [];
 const current = () => doc.pages[page];
@@ -189,11 +191,11 @@ function remove() { const name = list()[chosen].label; list().splice(chosen, 1);
 
 /* ---------- menambah isi ---------- */
 // Tombol yang masih perlu dilihat pengaturannya setelah ditambah. Sisanya langsung jadi.
-const needsLook = (b) => ["hotkey", "timer", "multi", "folder"].includes(b.action.type) || (b.action.type === "url" && /^http/.test(b.action.url) && names().length > 1);
+const needsLook = (b) => ["hotkey", "timer", "multi", "folder", "layout"].includes(b.action.type) || (b.action.type === "url" && /^http/.test(b.action.url) && names().length > 1);
 const appIcon = async (what) => { try { return (await api("/app-icon", { method: "POST", body: JSON.stringify(what) })).icon; } catch { return "app-window"; } };
 // Lengkapi dulu yang wajib dipilih, supaya tombol yang masuk ke papan selalu sudah berfungsi.
 const prepare = guarded(async (item) => {
-  if (item.first === "pro" && !info.pro.active) { openPro(); return null; }
+  if (isPro(item) && !(info.pro.active && extraPro)) { openPro(); return null; }
   const b = { label: item.label, icon: item.action.type === "folder" ? "" : item.icon, action: clone(item.action) };
   if (item.process) b.process = item.process;
   if (item.app) b.icon = await appIcon({ appid: item.app });
@@ -203,6 +205,7 @@ const prepare = guarded(async (item) => {
     Object.assign(b, { label: file.replace(/\.\w+$/, "").slice(0, 40) || file, icon: await appIcon({ path }), action: { type: "app", path } });
     if (/\.exe$/i.test(file)) b.process = file;
   } else if (item.first === "step") { const step = await pick("step"); if (!step) return null; b.action.steps.push(step.action); }
+  else if (item.first === "layout") { const windows = await extraPro.edit([]); if (!windows) return null; b.action.windows = windows; }
   else if (item.first === "city") { const c = await pickCity(); if (!c) return null; b.label = c.city; Object.assign(b.action, { city: c.city, lat: c.lat, lon: c.lon }); }
   else if (item.first === "date") { const d = await pickDate(); if (!d) return null; b.label = d.label; b.action.date = d.date; }
   else if (item.first === "scene") { const scene = await pickScene(); if (!scene) return null; b.label = scene.slice(0, 40); b.action.scene = scene; }
@@ -228,22 +231,22 @@ const watcher = new IntersectionObserver((rows) => { for (const r of rows) if (r
 function paintSrc(node, src) { const i = node.querySelector(".tile .i"); i.className = "i pic"; i.style.cssText = `background-image:url(${src});background-size:70%;-webkit-mask:none;mask:none`; }
 function drawer(item, use) {
   const b = el("button"); b.append(makeTile({ kind: "", icon: item.icon, label: item.label }), el("span", "", item.label)); b.title = item.label;
-  if (item.first === "pro" && !info.pro.active) b.firstChild.append(el("em", "pro", "Pro"));
+  if (isPro(item) && !info.pro.active) b.firstChild.append(el("em", "pro", "Pro"));
   b.onclick = () => use(item); if (use === add) dragging(b, { item }, item.label);
   if (item.app) { b.dataset.appid = item.app; watcher.observe(b); }
   return b;
 }
 let group = "app";
 function library(q, place, use) {
-  const raw = q.trim(), word = raw.toLowerCase(), ok = (x) => !BANNED[place].includes(x.action.type), out = [];
+  const raw = q.trim(), word = raw.toLowerCase(), ok = (x) => !BANNED[place].includes(x.action.type) && !(place === "rule" && x.action.type === "system" && OFF.includes(x.action.cmd)) && (!isPro(x) || info.pro.available), out = [];
   const part = (title, items) => { if (items.length) { const box = el("div", "drawer"); box.append(...items.map((x) => drawer(x, use))); if (title) out.push(el("h3", "", title)); out.push(box); } };
   const programs = (apps || []).map((x) => ({ label: x.name, icon: "app-window", app: x.appid, process: x.process, action: { type: "app", appid: x.appid } }));
   if (!word) {
-    if (group === "app") { if (!apps) out.push(el("p", "note", "Mencari aplikasi…")); part("", programs); } else part("", group === "situs" ? SITES : FUNCS.filter((x) => x.group === group && ok(x) && (x.first !== "pro" || info.pro.available)));
+    if (group === "app") { if (!apps) out.push(el("p", "note", "Mencari aplikasi…")); part("", programs); } else part("", group === "situs" ? SITES : FUNCS.filter((x) => x.group === group && ok(x)));
     return out;
   }
   const site = fromAddress(raw); if (site) part("", [site]);
-  part("", [...FUNCS.filter((x) => ok(x) && matches(word, x.label) && (x.first !== "pro" || info.pro.available)), ...SITES.filter((x) => matches(word, x.label)), ...programs.filter((x) => matches(word, x.label)).slice(0, 60)]);
+  part("", [...FUNCS.filter((x) => ok(x) && matches(word, x.label)), ...SITES.filter((x) => matches(word, x.label)), ...programs.filter((x) => matches(word, x.label)).slice(0, 60)]);
   if (!out.length) out.push(el("p", "note", "Tidak ada. Untuk situs, ketik alamatnya, misalnya contoh.com"));
   return out;
 }
@@ -269,6 +272,7 @@ function text(value, change, attrs = {}) { const i = el("input"); Object.assign(
 function choice(options, value, change) { const s = el("select"); for (const [v, t] of options) { const o = el("option", "", t); o.value = v; s.append(o); } s.value = value; s.onchange = () => change(s.value); return s; }
 function toggle(label, on, change) { const r = el("label", "row"), i = el("input", "switch"); i.type = "checkbox"; i.checked = on; i.onchange = () => change(i.checked); r.append(el("span", "", label), i); return r; }
 function chips(options, value, change) { const box = el("div", "chips"); for (const [v, t] of options) { const b = el("button", "", t); b.setAttribute("aria-pressed", v === value); b.onclick = () => change(v); box.append(b); } return box; }
+const inRule = () => $("#picker").open; // pilihan aksi di dalam jendela kecil hanya ada untuk aturan
 const put = (o, k, v) => { if (v) o[k] = v; else delete o[k]; };
 const programName = (exe) => GAMES[exe.toLowerCase()] || apps?.find((x) => x.process?.toLowerCase() === exe.toLowerCase())?.name || exe.replace(/\.exe$/i, "");
 const keyName = (k) => SIGNS[k] || (k.length < 4 && k !== "esc" && k !== "tab" && !MODS.includes(k) ? k.toUpperCase() : k[0].toUpperCase() + k.slice(1));
@@ -280,6 +284,8 @@ function describe(a) {
   if (a.type === "obs" && a.cmd === "scene") return `Scene ${a.scene}`;
   if (CMDS[a.type]) return CMDS[a.type][a.cmd];
   if (a.type === "multi") return `${a.steps.length} aksi`;
+  if (a.type === "layout") return `Tata ${a.windows.length} jendela`;
+  if (a.type === "notify") return "Beri tahu di HP";
   if (a.type === "timer") return `Timer ${a.minutes} menit`;
   if (a.type === "weather") return `Cuaca ${a.city}`;
   if (a.type === "stat") return { cpu: "Pemakaian prosesor", ram: "Pemakaian memori", battery: "Sisa baterai", net: "Kecepatan jaringan" }[a.cmd];
@@ -324,7 +330,8 @@ function fields(a, change, b) {
   } else if (a.type === "app" && !a.appid) {
     out.push(line("Pilih file lain", "folder-open", guarded(async () => { const { path } = await api("/browse", { method: "POST" }); if (path) { a.path = path; if (b) put(b, "process", /\.exe$/i.test(path) && path.split(/[\\/]/).pop()); change(true); } })));
   } else if (a.type === "hotkey") out.push(...recorder(a, change));
-  else if (CMDS[a.type] && a.type !== "obs") out.push(chips(Object.entries(CMDS[a.type]), a.cmd, (v) => { a.cmd = v; change(true); }));
+  else if (a.type === "layout") out.push(...(extraPro?.layoutFields(a, change) || [line("Kenali DecKit Pro", "sparkles", () => openPro())]));
+  else if (CMDS[a.type] && a.type !== "obs") out.push(chips(Object.entries(CMDS[a.type]).filter(([c]) => !(a.type === "system" && inRule() && OFF.includes(c))), a.cmd, (v) => { a.cmd = v; change(true); }));
   else if (a.type === "obs" && a.cmd === "scene") out.push(line("Pilih scene lain", "clapperboard", guarded(async () => { const s = await pickScene(); if (s) { rename(a.scene, s); a.scene = s; change(true); } })));
   else if (a.type === "timer") {
     const set = (v) => { rename(`${a.minutes} menit`, `${v} menit`); a.minutes = v; change(true); };
@@ -341,7 +348,7 @@ function fields(a, change, b) {
       const swap = (d) => () => { [a.steps[i], a.steps[i + d]] = [a.steps[i + d], a.steps[i]]; };
       top.append(icon, el("span", "", describe(s)), mini("chevron-up", "Naikkan", !i, swap(-1)), mini("chevron-down", "Turunkan", i === a.steps.length - 1, swap(1)), mini("x", "Hapus", a.steps.length < 2, () => a.steps.splice(i, 1)));
       const wait = [0, 1, 2, 3, 5, 10], now = (s.delay || 0) / 1000; if (!wait.includes(now)) wait.push(now);
-      box.append(top); if (["url", "hotkey", "output", "timer"].includes(s.type)) box.append(...fields(s, change));
+      box.append(top); if (["url", "hotkey", "output", "timer", "layout"].includes(s.type)) box.append(...fields(s, change));
       if (i) box.append(choice(wait.map((n) => [String(n), n ? `Tunggu ${n} detik dulu` : "Langsung"]), String(now), (v) => { put(s, "delay", Number(v) * 1000); change(); }));
       out.push(box);
     });
@@ -425,7 +432,7 @@ function openPicker(title, hint, paint) {
 const finish = (v) => { const done = settle; settle = null; dlg.close(); done?.(v); };
 dlg.addEventListener("close", () => { if (!dlg.open && settle) finish(null); });
 async function pick(place) {
-  const wait = openPicker({ step: "Tambah aksi", hold: "Kalau ditahan" }[place] || "Ganti isi tombol", "", () => {});
+  const wait = openPicker({ step: "Tambah aksi", hold: "Kalau ditahan", rule: "Lakukan apa?" }[place] || "Ganti isi tombol", "", () => {});
   results.className = "choose"; results.replaceChildren(...chooser(place, (x) => finish(x))); results.querySelector("input").focus();
   const item = await wait; return item && prepare(item);
 }
@@ -530,18 +537,30 @@ function colors(p) {
   if (info.pro.active) { const own = el("label", COLORS.includes(p.color) || !p.color ? "" : "on"), i = el("input"); i.type = "color"; i.value = p.color || "#0a6683"; i.title = "Warna lain"; i.onchange = () => set(i.value); own.append(i); box.append(own); }
   return box;
 }
+// Alat editor yang dipinjamkan ke layar Pro. Modulnya tidak ada di versi gratis.
+async function loadPro() {
+  if (!info.pro.available) return;
+  $("#rules").hidden = false;
+  try {
+    const { default: setup } = await import("/edit-pro.js");
+    extraPro = setup({ el, api, line, field, text, chips, toggle, mini, choice, clone, openPicker, finish, results, extra, guarded, setIcon, snack, find, rows, fromAddress, sites: SITES, programName, describe, summary, fields, pick, pickProgram, loadApps, openPro,
+      apps: () => apps || [], doc: () => doc, commit, active: () => info.pro.active });
+  } catch { /* layar tambahan tidak bisa dimuat; sisanya tetap jalan */ }
+}
+$("#rules").onclick = guarded(async () => { if (info.pro.active && extraPro) { await loadApps(); await extraPro.rules(); } else openPro(); });
 const proCall = async (options) => { info.pro = await api("/pro", options); theme(info.pro.css); draw(); };
 function openPro() {
   const paint = () => {
     const pro = info.pro, out = [];
     if (pro.active) out.push(el("p", "note", "DecKit Pro aktif di laptop ini. Terima kasih sudah mendukung."));
-    else out.push(el("p", "note", "Semua yang ada di DecKit tetap gratis. Pro menambah tiga hal ini, sekali beli, tanpa akun dan tanpa langganan."));
-    const list = el("ul", "gains"); for (const [icon, name, text] of [["palette", "Empat tema baru", "Bentuk, huruf, dan rasa menekannya ikut berubah."], ["paintbrush", "Warna tiap tab", "Kuliah biru, gaming merah. Terlihat sekilas dari jauh."], ["activity", "Info laptop yang hidup", "Prosesor, memori, baterai, dan jaringan di tombolnya, lengkap dengan grafik kecil."]]) { const li = el("li"), i = el("i", "i"), t = el("span", "", name); setIcon(i, icon); t.append(el("small", "", text)); li.append(i, t); list.append(li); }
+    else out.push(el("p", "note", "Semua yang ada di DecKit tetap gratis. Pro menambah lima hal ini, sekali beli, tanpa akun dan tanpa langganan."));
+    if (!pro.active && (doc.rules.length || JSON.stringify(doc.pages).includes('"layout"'))) out.push(el("p", "note", "Susunan jendela dan aturan yang sudah kamu buat tetap tersimpan, dan berjalan lagi begitu Pro aktif."));
+    const list = el("ul", "gains"); for (const [icon, name, text] of [["layout-panel-left", "Susunan jendela", "Satu tombol membuka beberapa aplikasi, masing-masing langsung di tempatnya. Word di kiri, browser di kanan, musik di layar kedua."], ["workflow", "Aturan otomatis", "Saat baterai menipis, beri tahu di HP. Saat jam delapan, buka semua untuk kerja. Kamu yang menentukan."], ["palette", "Empat tema baru", "Bentuk, huruf, dan rasa menekannya ikut berubah."], ["paintbrush", "Warna tiap tab", "Kuliah biru, gaming merah. Terlihat sekilas dari jauh."], ["activity", "Info laptop yang hidup", "Prosesor, memori, baterai, dan jaringan di tombolnya, lengkap dengan grafik kecil."]]) { const li = el("li"), i = el("i", "i"), t = el("span", "", name); setIcon(i, icon); t.append(el("small", "", text)); li.append(i, t); list.append(li); }
     if (!pro.active) out.push(list);
     const box = el("div", "themes"), use = guarded(async (id) => { if (!pro.active) return; await proCall({ method: "POST", body: JSON.stringify({ theme: id }) }); paint(); });
     for (const t of [{ id: "", name: "Beranda", about: "Tema bawaan", swatch: ["#eff3f2", "#ffffff", "#0a6683"] }, ...pro.themes]) { const b = el("button"), s = el("span", "sample"); s.style.background = t.swatch[0]; for (const c of t.swatch.slice(1)) { const d = el("i"); d.style.background = c; s.append(d); } const n = el("span", "", t.name); n.append(el("small", "", t.about)); b.append(s, n); b.disabled = !pro.active; b.setAttribute("aria-pressed", pro.active && pro.theme === t.id); b.onclick = () => use(t.id); box.append(b); }
     out.push(el("h3", "", "Tema"), box);
-    if (pro.active) out.push(el("p", "note", "Warna tab ada di pengaturan tab. Info laptop ada di kelompok Laptop."), line("Lepas lisensi dari laptop ini", "log-out", guarded(async () => { await proCall({ method: "DELETE" }); paint(); })));
+    if (pro.active) out.push(el("p", "note", "Susunan jendela ada di kelompok Alat, info laptop di kelompok Laptop, dan warna tab di pengaturan tab."), line("Lepas lisensi dari laptop ini", "log-out", guarded(async () => { await proCall({ method: "DELETE" }); paint(); })));
     else {
       if (info.links.toko) out.push(Object.assign(outside("Lihat DecKit Pro di toko", "shopping-bag", info.links.toko), { className: "line main" }));
       const code = text("", () => {}, { placeholder: "Tempel kode lisensi", maxlength: 4000 }), install = guarded(async (t) => { await proCall({ method: "POST", body: JSON.stringify({ code: t }) }); paint(); snack("DecKit Pro aktif"); });
@@ -557,7 +576,7 @@ function outside(text, icon, url) { const a = el("a", "line"), i = el("i", "i");
 $("#version").onclick = () => openPicker("Tentang DecKit", "", () => {
   const box = el("div", "about"); box.append(el("p", "", `DecKit ${info.release}, oleh Tiara.`));
   if (info.links.dukung) { const give = outside("Traktir pembuatnya", "coffee", info.links.dukung); give.className = "line main give"; box.append(give, el("p", "note", "DecKit tetap gratis, dengan atau tanpa traktiran.")); }
-  if (info.pro.available) box.append(el("p", "", info.pro.active ? "DecKit Pro aktif di laptop ini." : "Ada juga DecKit Pro: tema baru, warna tiap tab, dan info laptop yang hidup."), line(info.pro.active ? "Atur DecKit Pro" : "Kenali DecKit Pro", "sparkles", () => openPro()));
+  if (info.pro.available) box.append(el("p", "", info.pro.active ? "DecKit Pro aktif di laptop ini." : "Ada juga DecKit Pro: susunan jendela, aturan otomatis, tema baru, dan info laptop yang hidup."), line(info.pro.active ? "Atur DecKit Pro" : "Kenali DecKit Pro", "sparkles", () => openPro()));
   box.append(el("p", "note", "Cuaca dari MET Norway dan daftar kota dari GeoNames, keduanya CC BY 4.0."));
   results.replaceChildren(box);
 });
@@ -565,10 +584,11 @@ $("#version").onclick = () => openPicker("Tentang DecKit", "", () => {
 /* ---------- mulai ---------- */
 try {
   info = await api();
-  setPhotos(info.photos); ({ version } = info); doc = { pages: info.pages, guard: info.guard, presets: info.presets };
+  setPhotos(info.photos); ({ version } = info); doc = { pages: info.pages, guard: info.guard, presets: info.presets, rules: info.rules, rules_paused: info.rules_paused };
   theme(info.pro.css); $("#link-phone").classList.toggle("main", !info.linked);
   $("#version").textContent = `Versi ${info.release}`;
   if (info.links.dukung) { $("#support").href = info.links.dukung; $("#support").hidden = false; }
+  await loadPro();
   past.push(JSON.stringify(doc)); $("#app").hidden = false; draw(); loadApps().then(() => draw(chosen === null));
 } catch (e) {
   if (e.code === 401) stop("Buka dari taskbar", 'Klik ikon DecKit di pojok kanan bawah layar.');

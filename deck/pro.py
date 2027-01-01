@@ -17,6 +17,7 @@ log = logging.getLogger("deck")
 PUBLIC_KEY = bytes.fromhex("5a3dc0fffb32e6ec8b513f4d2a1ae3009c4f5028dfe04196859daf3063e0c5b6")
 PRODUCT, EDITION = "DecKit Pro", int(__version__.split(".")[0])
 LICENSE_PATH, CHOICE_PATH = cfg.DATA / "DecKit-Pro.lisensi", cfg.DATA / "pro.json"
+RULE_LOG = cfg.DATA / "aturan.json"  # kapan tiap aturan terakhir berjalan
 SOURCES = (cfg.ROOT, cfg.ROOT.parent / "tiara-pro/deckit")
 STATS = {"cpu", "ram", "battery", "net"}
 
@@ -96,6 +97,7 @@ def read(text, key=None):
 class Pro:
     def __init__(self):
         self.module, self.license, self.live, self.theme = self._load(), None, None, ""
+        self._layouts = None
         try:
             self.license = read(LICENSE_PATH.read_text(encoding="ascii"))
         except (OSError, UnicodeDecodeError):
@@ -137,6 +139,17 @@ class Pro:
             raise LicenseError("Tema ini tidak tersedia.")
         self.theme = theme
         CHOICE_PATH.write_text(json.dumps({"theme": theme}), encoding="utf-8")
+
+    def layouts(self, launch, executable):
+        """Penata jendela. Satu untuk seterusnya, karena ia mengingat jendela situs yang dibukanya."""
+        self._layouts = self._layouts or self.module.jendela.Layouts(launch, executable)
+        return self._layouts
+
+    def rules(self, conf, runner, notify):
+        """Penjalan aturan otomatis, atau None tanpa modul Pro. Tanpa lisensi, aturannya tersimpan tetapi tidak berjalan."""
+        if not hasattr(self.module, "aturan"):
+            return None
+        return self.module.aturan.Rules(lambda: (conf().rules, conf().rules_paused or not self.active), runner.run, notify, runner.guarded, RULE_LOG)
 
     def css(self):
         return self.module.css(self.theme) if self.active and self.theme else ""

@@ -44,7 +44,8 @@ class Deck:
         self.media = Media()
         self.pro = pro.Pro()
         self.timer, self.obs = Timer(self.timer_changed), Obs()
-        self.runner = actions.Runner(self.media, lambda: self.conf.guard, self.timer, self.obs)
+        self.runner = actions.Runner(self.media, lambda: self.conf.guard, self.timer, self.obs, self.pro)
+        self.rules = self.pro.rules(lambda: self.conf, self.runner, self.tell)
         self.notify = None  # diisi ikon taskbar, untuk notifikasi Windows
         self.volume, self.volume_job = None, None
         self.programs, self.fetching = {}, set()  # nama dan ikon program di daftar suara, kota yang sedang diambil
@@ -78,6 +79,18 @@ class Deck:
 
     async def broadcast(self, msg):
         await asyncio.gather(*(self.send(ws, msg) for ws in list(self.clients)))
+
+    async def tell(self, text):
+        """Pesan dari aturan otomatis. Hanya sampai ke HP yang sedang membuka DecKit; kembalikan jumlahnya."""
+        await self.broadcast({"t": "notice", "text": text})
+        return len(self.clients)
+
+    async def refresh(self):
+        """Susunan atau lisensi berubah: beri tahu HP dan aturan otomatis."""
+        await self.broadcast(self.config_msg())
+        self.wake.set()
+        if self.rules:
+            self.rules.poke()
 
     def used_photos(self):
         """HP hanya menerima foto akun yang memang punya tombol."""
@@ -215,8 +228,7 @@ class Deck:
                 self.conf, self.config_error = cfg.load(path), None
             except cfg.ConfigError as e:
                 self.config_error = str(e)  # tetap pakai config lama yang valid
-            await self.broadcast(self.config_msg())
-            self.wake.set()
+            await self.refresh()
 
     # --- pesan dari HP ---
     @staticmethod
@@ -314,6 +326,8 @@ def create_app(conf, token, background=True):
         loops = [deck.state_loop(), deck.level_loop(), deck.config_loop(), deck.usb.loop()] if background else []
         if background and conf.network == "lan":
             loops.append(net.beacon_loop(conf.port, token))
+        if background and deck.rules:
+            loops.append(deck.rules.loop())
         tasks = [asyncio.create_task(c) for c in loops]
         yield
         for t in tasks:
@@ -454,6 +468,13 @@ def create_app(conf, token, background=True):
     @app.get("/edit")
     def edit_page():
         return FileResponse(WEB / "edit.html")
+
+    @app.get("/edit-pro.js")
+    def edit_pro():
+        script = getattr(deck.pro.module, "SCRIPT", None)
+        if not script:
+            raise HTTPException(404)
+        return FileResponse(script, media_type="text/javascript")
 
     editor.attach(app, deck, require)
     app.mount("/icons/img", StaticFiles(directory=cfg.IMAGES, check_dir=False))

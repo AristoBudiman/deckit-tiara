@@ -80,7 +80,7 @@ def stage():
         copy(ROOT / name, STAGE / "app" / name)
     if PRO.is_dir() and "--gratis" not in sys.argv:
         for file in PRO.rglob("*"):
-            if file.suffix in (".py", ".css"):
+            if file.suffix in (".py", ".css", ".js") and "__pycache__" not in file.parts:
                 copy(file, STAGE / "app/deck_pro" / file.relative_to(PRO))
     for dist in packages():
         for file in dist.files:

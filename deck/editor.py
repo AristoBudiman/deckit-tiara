@@ -41,7 +41,7 @@ def _backup(path, text):
         extra.unlink(missing_ok=True)
 
 
-def save(path, version, pages, guard, presets=None):
+def save(path, version, pages, guard, presets=None, rules=None, paused=None):
     """Tulis config.json kalau isinya valid. Pengaturan lain di berkas itu tidak disentuh."""
     text, raw = _read(path)
     if version != _version(text):
@@ -49,6 +49,8 @@ def save(path, version, pages, guard, presets=None):
     raw["pages"], raw["game_guard"] = pages, guard
     if presets is not None:
         raw["presets"] = presets
+    if rules is not None:
+        raw["rules"], raw["rules_paused"] = rules, bool(paused)
     try:
         conf = cfg.Config(raw)
         new = cfg.dump(raw)
@@ -106,6 +108,7 @@ def attach(app, deck, require):
         return {"version": _version(text), "pages": raw["pages"], "presets": deck.conf.presets, "guard": raw.get("game_guard", []),
                 "default_guard": cfg.DEFAULT_GUARD, "accounts": deck.conf.accounts, "photos": deck.conf.photos, "icons": icons,
                 "browsers": {k: v[0] for k, v in cfg.chrome.BROWSERS.items()}, "templates": templates.catalog(),
+                "rules": raw.get("rules", []), "rules_paused": raw.get("rules_paused", False), "rule_log": deck.rules.log if deck.rules else {},
                 "linked": len(deck.clients), "release": __version__, "links": cfg.links(), "pro": deck.pro.view(),
                 "processes": sorted(p for p in await asyncio.to_thread(actions.running_processes) if p.endswith(".exe"))}
 
@@ -153,11 +156,10 @@ def attach(app, deck, require):
         body = await _json(request)
         async with lock:
             conf, version = await asyncio.to_thread(save, cfg.CONFIG_PATH, body.get("version"), body.get("pages"),
-                                                    body.get("guard", []), body.get("presets"))
+                                                    body.get("guard", []), body.get("presets"), body.get("rules"), body.get("rules_paused"))
             deck.seen = cfg.CONFIG_PATH.stat().st_mtime_ns  # sudah dimuat, tidak perlu dibaca ulang
             deck.conf, deck.config_error = conf, None
-        await deck.broadcast(deck.config_msg())
-        deck.wake.set()
+        await deck.refresh()
         return {"version": version}
 
     async def pro_change(work):
@@ -168,8 +170,7 @@ def attach(app, deck, require):
                 raise HTTPException(422, str(e)) from None
             except OSError:
                 raise HTTPException(500, "Lisensi tidak bisa disimpan di laptop ini") from None
-        await deck.broadcast(deck.config_msg())
-        deck.wake.set()
+        await deck.refresh()
         return deck.pro.view()
 
     @app.post("/api/edit/pro")
@@ -182,6 +183,52 @@ def attach(app, deck, require):
     async def pro_remove(request: Request, authorization: str | None = Header(None)):
         check(request, authorization)
         return await pro_change(deck.pro.remove)
+
+    # --- susunan jendela dan aturan otomatis (Pro) ---
+    def need_pro(request, auth):
+        check(request, auth)
+        if not (deck.pro.active and deck.rules):
+            raise HTTPException(402, "Ini bagian dari DecKit Pro")
+        return deck.pro.module
+
+    @app.get("/api/edit/windows")
+    async def layout_windows(request: Request, authorization: str | None = Header(None), only: str = ""):
+        """Jendela yang sedang terlihat. Yang dikirim hanya nama program dan letaknya, tidak pernah judulnya."""
+        module = need_pro(request, authorization)
+        if only == "screens":
+            return {"screens": await asyncio.to_thread(module.jendela.view), "windows": []}
+        if await deck.runner.guarded():
+            raise HTTPException(409, "Tidak bisa membaca jendela selama game berjalan")
+        return await asyncio.to_thread(module.jendela.capture, await apps(), shell._description)
+
+    @app.post("/api/edit/process")
+    async def process_name(request: Request, authorization: str | None = Header(None)):
+        module = need_pro(request, authorization)
+        appid = (await _json(request)).get("appid")
+        if not isinstance(appid, str) or appid not in {a["appid"] for a in await apps()}:
+            raise HTTPException(422, "Aplikasi tidak ditemukan")
+        return {"process": await ask(asyncio.to_thread(module.jendela.process_of, appid))}
+
+    @app.post("/api/edit/try")
+    async def try_now(request: Request, authorization: str | None = Header(None)):
+        """Tombol "Coba sekarang". Pemeriksaannya sama dengan saat disimpan, dan jalannya sama dengan tombol di HP."""
+        need_pro(request, authorization)
+        body = await _json(request)
+        try:
+            if "rule" in body:
+                cfg.check_rule(body["rule"])
+                return await deck.rules.fire(body["rule"])
+            cfg._check_action({"type": "layout", "windows": body.get("windows")}, "Susunan")
+            return {"ok": True, "text": await deck.runner.layout(body["windows"])}
+        except cfg.ConfigError as e:
+            raise HTTPException(422, str(e)) from None
+        except actions.ActionError as e:
+            return {"ok": False, "text": str(e)}
+
+    @app.get("/api/edit/rules")
+    async def rule_log(request: Request, authorization: str | None = Header(None)):
+        need_pro(request, authorization)
+        return deck.rules.log
 
     @app.post("/api/edit/image")
     async def image(request: Request, authorization: str | None = Header(None)):

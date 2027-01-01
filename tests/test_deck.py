@@ -839,3 +839,158 @@ def test_license_only_from_the_laptop(pro, tmp_path):
 def test_bad_tab_color(page):
     with pytest.raises(cfg.ConfigError):
         cfg.Config({"pages": [{"name": "A", "buttons": [], **page}]})
+
+
+# --- susunan jendela dan aturan otomatis ---
+WINDOW = {"name": "Word", "process": "winword.exe", "action": {"type": "app", "appid": "Word"}, "screen": 0, "box": [0, 0, .5, 1]}
+LAYOUT = {"type": "layout", "windows": [WINDOW]}
+RULE = {"id": "abcd1", "on": True, "when": {"type": "battery", "below": 20}, "do": {"type": "notify", "text": "Colok"}}
+
+
+def one(action, **top):
+    return cfg.Config({"pages": [{"name": "A", "buttons": [{"label": "x", "action": action}]}], **top})
+
+
+def test_old_layouts_load_unchanged():
+    conf = cfg.Config(RAW)
+    assert conf.rules == [] and conf.rules_paused is False
+
+
+@pytest.mark.parametrize("change", [{"box": [0, 0, 1.5, 1]}, {"box": [.6, 0, .6, 1]}, {"box": [0, 0, 0, 1]}, {"box": [0, 0, True, 1]}, {"box": "penuh"}, {"screen": -1}, {"screen": 1.5},
+                                    {"max": 1}, {"process": 5}, {"action": {"type": "hotkey", "keys": "a"}}, {"action": {"type": "app"}}, {"action": None},
+                                    {"action": {"type": "url", "url": "file:///c:/x"}}, {"action": {"type": "url", "url": "https://a.b/\" --x"}}])
+def test_bad_window_layouts(change):
+    one(LAYOUT)
+    with pytest.raises(cfg.ConfigError):
+        one({"type": "layout", "windows": [{**WINDOW, **change}]})
+
+
+def test_window_layout_limits():
+    for windows in ([], [WINDOW] * (cfg.MAX_WINDOWS + 1), "x", [5]):
+        with pytest.raises(cfg.ConfigError):
+            one({"type": "layout", "windows": windows})
+
+
+@pytest.mark.parametrize("change", [
+    {"id": "A!"}, {"on": 1}, {"when": None}, {"when": {"type": "bulan"}}, {"when": {"type": "time", "at": "25:00", "days": [0]}}, {"when": {"type": "time", "at": "08:00", "days": []}},
+    {"when": {"type": "time", "at": "08:00", "days": [7]}}, {"when": {"type": "battery", "below": 100}}, {"when": {"type": "battery", "below": True}}, {"when": {"type": "power"}},
+    {"when": {"type": "program", "process": " ", "open": True}}, {"do": None}, {"do": {"type": "notify"}}, {"do": {"type": "folder", "buttons": []}}, {"do": {"type": "trackpad"}},
+    *({"do": {"type": "system", "cmd": c}} for c in ("sleep", "restart", "shutdown")), {"do": {"type": "multi", "steps": [{"type": "system", "cmd": "shutdown"}]}},
+    {"do": {"type": "app", "path": r"C:\Windows\System32\shutdown.exe", "args": "/s"}}, {"do": {"type": "task", "task": "x", "fallback": "%windir%\\system32\\SHUTDOWN.EXE"}}])
+def test_bad_rules(change):
+    assert one(LAYOUT, rules=[RULE]).rules == [RULE]
+    with pytest.raises(cfg.ConfigError):
+        one(LAYOUT, rules=[{**RULE, **change}])
+
+
+def test_rule_lists():
+    for top in ({"rules": {}}, {"rules": [RULE, RULE]}, {"rules_paused": "ya"}, {"rules": [{**RULE, "id": f"abcd{i}"} for i in range(cfg.MAX_RULES + 1)]}):
+        with pytest.raises(cfg.ConfigError):
+            one(LAYOUT, **top)
+    with pytest.raises(cfg.ConfigError):
+        one({"type": "notify", "text": "x"})  # pesan hanya untuk aturan
+    with pytest.raises(cfg.ConfigError):
+        one({"type": "multi", "steps": [{"type": "notify", "text": "x"}]})
+
+
+class FakeRules:
+    def __init__(self, read, run, notify, guarded, path):
+        self.read, self.run, self.notify, self.log, self.pokes = read, run, notify, {}, 0
+
+    def poke(self):
+        self.pokes += 1
+
+    async def fire(self, rule):
+        return {"ok": True, "text": str(await self.notify(rule["do"]["text"]))}
+
+
+@pytest.fixture
+def layouts(editor_pro, pro, monkeypatch):
+    """Editor dengan modul Pro tiruan yang punya susunan dan aturan. Lisensinya belum dipasang."""
+    import types
+    ran = []
+
+    class Blocked(Exception):
+        pass
+
+    class Layouts:
+        def __init__(self, *_):
+            pass
+
+        def run(self, windows, blocked, protected):
+            if blocked():
+                raise Blocked
+            ran.append((windows, protected))
+            return True, "Jendela sudah di tempatnya"
+    deck = editor_pro.app.state.deck
+    module = types.SimpleNamespace(**vars(deck.pro.module), aturan=types.SimpleNamespace(Rules=FakeRules),
+                                   jendela=types.SimpleNamespace(Layouts=Layouts, Blocked=Blocked, view=lambda: [], capture=lambda apps, name: {"screens": [], "windows": []}))
+    monkeypatch.setattr(deck.pro, "module", module)
+    deck.rules = deck.pro.rules(lambda: deck.conf, deck.runner, deck.tell)
+    monkeypatch.setattr(actions, "running_processes", lambda: {"explorer.exe"})
+    editor_pro.ran, editor_pro.deck = ran, deck
+    return editor_pro
+
+
+AUTH = {"Authorization": f"Bearer {TOKEN}"}
+
+
+def test_layout_and_rules_stay_saved_without_license(layouts):
+    now = layouts.get("/api/edit", headers=AUTH).json()
+    pages = [{"name": "A", "buttons": [{"label": "Skripsi", "action": LAYOUT}]}]
+    saved = layouts.put("/api/edit", headers=AUTH, json={"version": now["version"], "pages": pages, "rules": [RULE], "rules_paused": False})
+    assert saved.status_code == 200 and layouts.deck.rules.pokes == 1
+    assert layouts.deck.rules.read() == ([RULE], True)  # tanpa lisensi: tersimpan, tidak berjalan
+    with layouts.websocket_connect("/ws") as ws:
+        assert "winword" not in json.dumps(login(ws))
+        r = ask(ws, t="press", id="0-0")
+        assert not r["ok"] and "DecKit Pro" in r["msg"]
+    for path in ("/windows", "/rules"):
+        assert layouts.get(f"/api/edit{path}", headers=AUTH).status_code == 402
+    assert layouts.post("/api/edit/try", headers=AUTH, json={"rule": RULE}).status_code == 402
+    layouts.post("/api/edit/pro", headers=AUTH, json={"code": SAH})
+    assert layouts.deck.rules.read() == ([RULE], False)
+    with layouts.websocket_connect("/ws") as ws:
+        login(ws)
+        assert ask(ws, t="press", id="0-0")["ok"]
+    assert layouts.ran == [([WINDOW], layouts.deck.conf.guard)]
+    # editor versi lama yang tidak mengirim aturan tidak menghapusnya
+    version = layouts.get("/api/edit", headers=AUTH).json()["version"]
+    layouts.put("/api/edit", headers=AUTH, json={"version": version, "pages": pages})
+    assert layouts.get("/api/edit", headers=AUTH).json()["rules"] == [RULE]
+
+
+def test_layout_blocked_while_game_runs(layouts, monkeypatch):
+    layouts.post("/api/edit/pro", headers=AUTH, json={"code": SAH})
+    monkeypatch.setattr(actions, "running_processes", lambda: {"starrail.exe"})
+    r = layouts.post("/api/edit/try", headers=AUTH, json={"windows": [WINDOW]}).json()
+    assert r == {"ok": False, "text": "Susunan jendela diblokir selama game berjalan"} and layouts.ran == []
+    assert layouts.get("/api/edit/windows", headers=AUTH).status_code == 409
+    seen = iter([{"explorer.exe"}])
+    monkeypatch.setattr(actions, "running_processes", lambda: next(seen, {"starrail.exe"}))  # game mulai saat menata
+    assert "game mulai" in layouts.post("/api/edit/try", headers=AUTH, json={"windows": [WINDOW]}).json()["text"] and layouts.ran == []
+
+
+def test_rule_message_reaches_open_phones(layouts):
+    layouts.post("/api/edit/pro", headers=AUTH, json={"code": SAH})
+    assert layouts.post("/api/edit/try", headers=AUTH, json={"rule": RULE}).json()["text"] == "0"
+    with layouts.websocket_connect("/ws") as ws:
+        login(ws)
+        assert layouts.post("/api/edit/try", headers=AUTH, json={"rule": RULE}).json()["text"] == "1"
+        assert ws.receive_json() == {"t": "notice", "text": "Colok"}
+    assert layouts.post("/api/edit/try", headers=AUTH, json={"rule": {**RULE, "do": {"type": "system", "cmd": "sleep"}}}).status_code == 422
+
+
+def test_rules_and_layouts_only_from_the_laptop(pro):
+    with TestClient(appmod.create_app(cfg.Config(RAW), TOKEN, background=False), client=("192.168.1.9", 5000)) as c:
+        for method, path in (("GET", "windows"), ("GET", "rules"), ("POST", "try"), ("POST", "process"), ("PUT", "")):
+            assert c.request(method, f"/api/edit/{path}".rstrip("/"), headers=AUTH, json={}).status_code == 403
+        with c.websocket_connect("/ws") as ws:
+            login(ws)
+            for msg in ({"t": "rules"}, {"t": "layout", "windows": [WINDOW]}, {"t": "notice", "text": "x"}):
+                assert not ask(ws, **msg)["ok"]
+
+
+def test_pro_editor_script_missing_in_free_version(client):
+    client.app.state.deck.pro.module = None
+    assert client.get("/edit-pro.js").status_code == 404

@@ -120,10 +120,10 @@ def countdown_for(action):
 
 
 class Runner:
-    def __init__(self, media, guard_names, timer=None, obs=None):
-        self.media, self.timer, self.obs = media, timer, obs
+    def __init__(self, media, guard_names, timer=None, obs=None, extra=None):
+        self.media, self.timer, self.obs, self.extra = media, timer, obs, extra  # extra: DecKit Pro
         self.guard_names = guard_names  # fungsi, supaya ikut config terbaru
-        self.pad_lock = asyncio.Lock()
+        self.pad_lock, self.layout_lock = asyncio.Lock(), asyncio.Lock()
 
     async def guarded(self):
         return bool(self.guard_names() & await asyncio.to_thread(running_processes))
@@ -139,6 +139,25 @@ class Runner:
             if await self.guarded():
                 raise ActionError("Trackpad diblokir selama game berjalan")
             await asyncio.to_thread(inputs.pointer, *(int(v) for v in moves), click)
+
+    async def layout(self, windows):
+        """Susunan jendela (Pro). Diblokir seperti hotkey, dan dicek lagi sebelum tiap jendela karena menunggu program terbuka bisa lama."""
+        if not (self.extra and self.extra.active):
+            raise ActionError("Susunan jendela bagian dari DecKit Pro. Susunannya tetap tersimpan")
+        if self.layout_lock.locked():
+            raise ActionError("Masih menata jendela yang tadi")
+        async with self.layout_lock:
+            if await self.guarded():
+                raise ActionError("Susunan jendela diblokir selama game berjalan")
+            loop = asyncio.get_running_loop()
+            try:
+                ok, text = await asyncio.to_thread(self.extra.layouts(launch_app, chrome.executable).run, windows,
+                                                   lambda: asyncio.run_coroutine_threadsafe(self.guarded(), loop).result(), self.guard_names())
+            except self.extra.module.jendela.Blocked:
+                raise ActionError("Berhenti menata karena game mulai berjalan") from None
+        if not ok:
+            raise ActionError(text)
+        return text
 
     async def run(self, action):
         kind = action["type"]
@@ -175,6 +194,8 @@ class Runner:
             return action["keys"].upper().replace("+", " + ")
         if kind == "system":
             return await asyncio.to_thread(system, action["cmd"])
+        if kind == "layout":
+            return await self.layout(action["windows"])
         for step in action["steps"]:
             await asyncio.sleep(min(max(step.get("delay", 0), 0), 10_000) / 1000)
             await self.run(step)

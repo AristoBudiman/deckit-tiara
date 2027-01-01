@@ -173,6 +173,7 @@ const handlers = {
     if (m.error) toast(m.error, false, { ms: 8000 });
   },
   timer(m) { setTimer(m); },
+  notice(m) { chime(); buzz([120, 80, 120]); toast(m.text, true, { ms: 12000 }); },
   sound(m) { const w = waiting.get(m.n); if (w) { clearTimeout(w.timer); waiting.delete(m.n); } paintSound(m); },
   state(m) { state = m; followApp(); paintState(); },
   art(m) { art.hidden = !m.src; $("#art-empty").hidden = !!m.src; if (m.src) { art.src = m.src; art.style.animation = "none"; void art.offsetWidth; art.style.animation = ""; } else art.removeAttribute("src"); },
