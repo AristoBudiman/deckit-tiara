@@ -11,7 +11,7 @@
 
 <p align="center"><sub>by Tiara · <a href="README.md">Bahasa Indonesia</a></sub></p>
 
-https://github.com/user-attachments/assets/b7bc1e10-490a-4784-9f53-6237d28e3ca7
+https://github.com/user-attachments/assets/50327a3e-cf7b-47fa-b66f-d135a44f84a6
 
 <p align="center"><sub>Video not showing? <a href="docs/deckit.mp4">Open the file here</a>.</sub></p>
 

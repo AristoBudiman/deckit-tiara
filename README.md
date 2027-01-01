@@ -11,7 +11,7 @@
 
 <p align="center"><sub>oleh Tiara · <a href="README.en.md">In English</a></sub></p>
 
-https://github.com/user-attachments/assets/b7bc1e10-490a-4784-9f53-6237d28e3ca7
+https://github.com/user-attachments/assets/50327a3e-cf7b-47fa-b66f-d135a44f84a6
 
 <p align="center"><sub>Videonya tidak muncul? <a href="docs/deckit.mp4">Buka berkasnya di sini</a>.</sub></p>
 
