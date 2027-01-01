@@ -16,7 +16,8 @@ https://github.com/user-attachments/assets/b7bc1e10-490a-4784-9f53-6237d28e3ca7
 <p align="center"><sub>Videonya tidak muncul? <a href="docs/deckit.mp4">Buka berkasnya di sini</a>.</sub></p>
 
 <!-- dukungan:atas -->
-<p align="center"><a href="https://trakteer.id/aristo_budiman"><img src="docs/dukung.svg" width="300" height="60" alt="Traktir pembuatnya"></a><br><sub>DecKit tetap gratis, dengan atau tanpa traktiran.</sub></p>
+<p align="center"><a href="https://trakteer.id/aristo_budiman"><img src="docs/dukung.svg" width="300" height="60" alt="Traktir pembuatnya"></a>
+<a href="#deckit-pro"><img src="docs/lihat-pro.svg" width="300" height="60" alt="Lihat DecKit Pro"></a><br><sub>Traktiran itu sukarela, tanpa imbalan. DecKit Pro membuka fitur tambahan. Yang gratis tetap lengkap.</sub></p>
 <!-- /dukungan -->
 
 ## Satu ketukan, laptop merespons
@@ -62,6 +63,22 @@ Semuanya berjalan di laptopmu, tanpa akun DecKit dan tanpa server luar. Tidur, m
 3. Tekan tombol pertamamu.
 
 Butuh Windows 11 dan Android 10 atau lebih baru. HP bisa memasang aplikasinya atau cukup memakai browser. Windows bisa menampilkan peringatan saat pemasangan, karena pemasangnya belum ditandatangani secara digital.
+
+<!-- pro:bagian -->
+## DecKit Pro
+
+Semua yang kamu baca di atas gratis, dan akan tetap gratis. DecKit Pro menambah tiga hal:
+
+- **Empat tema baru.** Cetak, Kebun, Kaset, dan Tinta. Bentuk tombol, huruf, dan rasa menekannya ikut berubah.
+- **Warna sendiri untuk tiap tab,** jadi kamu tahu sedang di tab mana dari jauh.
+- **Info laptop yang hidup di tombolnya:** prosesor, memori, baterai, dan jaringan, lengkap dengan grafik kecil.
+
+![Empat tema DecKit Pro, dengan info laptop di tombolnya](docs/pro.jpg)
+
+Beli sekali di Trakteer, lalu [pasang berkas lisensinya](docs/PANDUAN.md#deckit-pro) dari laptop. Tanpa langganan dan tanpa akun DecKit.
+
+<p align="center"><a href="https://trakteer.id/aristo_budiman/shop"><img src="docs/lihat-pro.svg" width="300" height="60" alt="Lihat DecKit Pro"></a></p>
+<!-- /pro -->
 
 <!-- dukungan:akhir -->
 ## Dukung DecKit

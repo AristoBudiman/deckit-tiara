@@ -16,7 +16,8 @@ https://github.com/user-attachments/assets/b7bc1e10-490a-4784-9f53-6237d28e3ca7
 <p align="center"><sub>Video not showing? <a href="docs/deckit.mp4">Open the file here</a>.</sub></p>
 
 <!-- dukungan:atas -->
-<p align="center"><a href="https://trakteer.id/aristo_budiman"><img src="docs/support.svg" width="300" height="60" alt="Support the maker"></a><br><sub>DecKit stays free either way.</sub></p>
+<p align="center"><a href="https://trakteer.id/aristo_budiman"><img src="docs/support.svg" width="300" height="60" alt="Support the maker"></a>
+<a href="#deckit-pro"><img src="docs/see-pro.svg" width="300" height="60" alt="See DecKit Pro"></a><br><sub>Support is voluntary and unlocks nothing. DecKit Pro adds extra features. The free version stays complete.</sub></p>
 <!-- /dukungan -->
 
 ## One tap, and the laptop responds
@@ -62,6 +63,22 @@ Everything runs on your own laptop, with no DecKit account and no outside server
 3. Press your first button.
 
 Needs Windows 11 and Android 10 or newer. The phone can install the app or simply use a browser. The app, the video and the guides are in Indonesian. Windows may show a warning during installation, because the installer is not digitally signed yet.
+
+<!-- pro:bagian -->
+## DecKit Pro
+
+Everything you read above is free, and stays free. DecKit Pro adds three things:
+
+- **Four new themes.** Cetak, Kebun, Kaset, and Tinta. The button shapes, the lettering, and the feel of a press all change with them.
+- **A colour for each tab,** so you can tell from across the room which one is open.
+- **Live laptop info on the buttons:** processor, memory, battery, and network, each with a small graph.
+
+![Four DecKit Pro themes, with laptop info on the buttons](docs/pro.jpg)
+
+Buy it once on Trakteer, then [install the licence file](docs/PANDUAN.md#deckit-pro) from your laptop (the guide is in Indonesian). No subscription and no DecKit account.
+
+<p align="center"><a href="https://trakteer.id/aristo_budiman/shop"><img src="docs/see-pro.svg" width="300" height="60" alt="See DecKit Pro"></a></p>
+<!-- /pro -->
 
 <!-- dukungan:akhir -->
 ## Support DecKit
